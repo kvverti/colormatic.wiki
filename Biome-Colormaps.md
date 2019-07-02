@@ -1,0 +1,59 @@
+# Biome Colormaps
+
+Biome colormaps allow you to define color overlays for block states based on biome. In Colormatic, biome colormaps are defined in `.json` files. For those familiar with Optifine's custom colors, these files have a structure similar to the Optifine custom colors `.properties` files.
+
+The following colormaps are predefined and have the same functionality as in Optifine.
+* `colormatic:colormap/water.json`
+* `colormatic:colormap/fog0.json`
+* `colormatic:colormap/sky0.json`
+* `colormatic:colormap/birch.json`
+* `colormatic:colormap/pine.json`
+* `colormatic:colormap/underwater.json`
+* `colormatic:colormap/underlava.json`
+
+Additional biome colormaps may be defined in `colormatic:colormap/custom/`, again similarly to Optifine. Any of the above files may be replaced with a similarly named `.png` file (e.g. `colormatic:colormap/water.png`) if the default options are okay.
+
+### Colormap Options
+
+Biome colormaps have the following options.
+
+**Option:** `format`  
+**Default:** `"vanilla"`  
+**Description:** The format of the colormap image. The `vanilla` format is the temperature-humidity gradient, the `grid` format is the mcpatcher biome grid, and the `fixed` format is an imageless single-color format. `vanilla` colormaps must be 256x256 pixels, and `grid` colormaps may be any dimensions.
+
+**Option:** `blocks`  
+**Default:** `[ "minecraft:<filename>" ]`  
+**Descrption:** A list of block states this colormap applies to. The format for these is identical to the mcpatcher block descriptor format, repeated here as follows. A block state ID is made up of a block ID (namespace defaulting to `minecraft`) optionally followed by `:` and a `:`-separated list of block state property-value pairs. Properties may match multiple values by specifying a comma-separated list of values. Examples:
+* `grass_block`
+* `minecraft:spruce_leaves`
+* `redstone_ore:lit=true`
+* `minecraft:lever:attach=wall:facing=north,south`
+
+The following pseudo-block states may also be listed in order to match non-block objects that can nonetheless be biome colored.
+* `colormatic:sky:dimension=<dimID>`: Sky colors
+* `colormatic:sky_fog:dimension=<dimID>`: Fog colors
+* `colormatic:fluid_fog:fluid=<fluidID>`: Underwater/underfluid colors
+
+**Note:** When writing the namespace of a dimension or fluid ID in the above three pseudo-block states, use a `/` instead of `:`, e.g. `colormatic:sky_fog:dimension=minecraft/the_nether`.
+
+**Option:** `source`  
+**Default:** `"<filepath>/<filename>.png"`  
+**Description:** For `vanilla` and `grid` formats, the image from which colors are taken. The value is a standard resource location, additionally supporting the following special prefixes:
+* `./`: Image path is relative to the directory of the colormap file.
+* `~/`: Image path is relative to the directory `minecraft:optifine/`.
+
+**Option:** `color`  
+**Default:** `<format defined>`  
+**Description:** The color of items in the inventory for `vanilla` and `grid` formats, and the sole color for `fixed` format. The color is defined using string hexadecimal (e.g. `1a2b3c`). The default for the `vanilla` format is the color of the pixel at (127, 127). The default for the `grid` format is the color corresponding to the biome `minecraft:plains` at altitude `y=63`. The default for the `fixed` format is `"ffffff"`.
+
+**Option:** `biomes`  
+**Default:** `{}`  
+**Description:** For `grid` format, defines a mapping from biomes to columns in the colormap image. Each key in the map is the string ID of a biome (e.g. `minecraft:ocean`) and the value is an integer corresponding to a column in the colormap image (0 is the leftmost). If this map is nonempty, then _only_ the biomes listed in the map are colored according to the map. This allows you to define a base biome colormap that applies to all biomes, and then define overrides for specific biomes. It also allows you to define colormaps for modded biomes without depending on the modded biome's internal integer ID.
+
+**Option:** `yVariance`  
+**Default:** `0`  
+**Description:** For `grid` format, controls altitude noise. For a block at altitude `y`, the pixel chosen will be at the vertical level `y +- yVariance`, determined randomly (but consistently).
+
+**Option:** `yOffset`  
+**Default:** `0`  
+**Description:** For `grid` format, controls colormap sampling by altitude. In addition to noise, a block at altitude `y` will have its color taken from the pixel at `y - yOffset`, floored at `0`.
