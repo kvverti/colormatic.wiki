@@ -46,9 +46,23 @@ The following pseudo-block states may also be listed in order to match non-block
 **Default:** `<format defined>`  
 **Description:** The color of items in the inventory for `vanilla` and `grid` formats, and the sole color for `fixed` format. The color is defined using string hexadecimal (e.g. `1a2b3c`). The default for the `vanilla` format is the color of the pixel at (127, 127). The default for the `grid` format is the color corresponding to the biome `minecraft:plains` at altitude `y=63`. The default for the `fixed` format is `"ffffff"`.
 
-**Option:** `biomes`  
-**Default:** `{}`  
-**Description:** For `grid` format, defines a mapping from biomes to columns in the colormap image. Each key in the map is the string ID of a biome (e.g. `minecraft:ocean`) and the value is an integer corresponding to a column in the colormap image (0 is the leftmost). If this map is nonempty, then _only_ the biomes listed in the map are colored according to the map. This allows you to define a base biome colormap that applies to all biomes, and then define overrides for specific biomes. It also allows you to define colormaps for modded biomes without depending on the modded biome's internal integer ID.
+**Option:** `grid`  
+**Default:** `[]`  
+**Description:** For `grid` format, defines a mapping from biomes to columns in the colormap image. Each element of the list is an object with the following keys. `biomes` is a list of biome IDs (e.g. `minecraft:ocean`), and `column` is an integer corresponding to a column in the colormap image (0 is the leftmost). Optionally, `width` controls how many columns to the should also be used to color the given biomes (with `width > 1` using additional columns to the right). If this list is nonempty, then _only_ the biomes listed in the map are colored according to the map. This allows you to define a base biome colormap that applies to all biomes, and then define overrides for specific biomes. It also allows you to define colormaps for modded biomes without depending on the modded biome's internal integer ID.
+
+For example, the the following colormap will result in something like the vanilla swamp color distribution.
+```json
+{
+  "format": "grid",
+  "grid": [
+    {
+      "biomes": ["swamp", "swamp_hills"],
+      "column": 0,
+      "width": 2
+    }
+  ]
+}
+```
 
 **Option:** `yVariance`  
 **Default:** `0`  
