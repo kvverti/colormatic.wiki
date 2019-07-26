@@ -13,7 +13,7 @@ The following colormaps are predefined and have the same functionality as in Opt
 
 Additional biome colormaps may be defined in `colormatic:colormap/custom/`, again similarly to Optifine. Any of the above files may be replaced with a similarly named `.png` file (e.g. `colormatic:colormap/water.png`) if the default options are okay.
 
-### Colormap Options
+## Colormap Options
 
 Biome colormaps have the following options.
 
@@ -71,3 +71,50 @@ For example, the the following colormap will result in something like the vanill
 **Option:** `yOffset`  
 **Default:** `0`  
 **Description:** For `grid` format, controls colormap sampling by altitude. In addition to noise, a block at altitude `y` will have its color taken from the pixel at `y - yOffset`, floored at `0`.
+
+## Example Colormaps
+
+This colormap changes the color of ice depending on the biome (using the vanilla format).
+
+```json
+{
+  "source": "./ice.png",
+  "blocks": [ "ice", "frosted_ice" ]
+}
+```
+
+This colormap gets rid of the color applied to sugar cane by vanilla. Note that the default `color` for the `fixed` format is already white, so it doesn't need to be defined in the file.
+
+```json
+{
+  "format": "fixed",
+  "blocks": [ "sugar_cane" ]
+}
+```
+
+These two files override the overworld sky colors. The first defines a base colormap, while the second provides overrides for swamp and roofed forest biomes.
+
+```json
+{
+  "source": "sky_base.png",
+  "blocks": [ "colormatic:sky:dimension=overworld" ]
+}
+```
+
+```json
+{
+  "format": "grid",
+  "source": "sky_override.png",
+  "blocks": [ "colormatic:sky:dimension=overworld" ],
+  "grid": [
+    {
+      "biomes": [ "swamp", "swamp_hills" ],
+      "column": 0
+    },
+    {
+      "biomes": [ "roofed_forest" ],
+      "column": 1
+    }
+  ]
+}
+```
