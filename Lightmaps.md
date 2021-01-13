@@ -20,11 +20,7 @@ _* Note: Columns in the sky light map do not actually correspond to day time, ra
 
 Colormatic blends lightmap colors in the following circumstances. Sky light colors are blended between different ambiences (for example, during sunrise and sunset) in order to create a smooth transition between colors. Also, the final light color at a particular position is determined by taking the maximum of the red, green, and blue channels of the colors corresponding to the sky and block light levels at that position. This may result in seemingly brighter light when block and sky light are both high, especially if block and sky light have substantially different hues.
 
-Colormatic allows you to tune both of these blending behaviors by defining a file `colormatic:lightmap.json` with the following keys.
-
-**Property:** `blendAmbience`  
-**Default:** `true`  
-**Description:** Whether to blend ambience transitions (e.g. sunrise and sunset).
+Colormatic allows you to tune the sky-block blending behavior by defining a file `colormatic:lightmap.json` with the following keys.
 
 **Property:** `blockWane`  
 **Default:** `15`  
