@@ -45,14 +45,14 @@ When writing the namespace of a dimension or fluid ID in the above three pseudo-
 * `~/`: Image path is relative to the directory `minecraft:optifine/`.
 
 **Option:** `color`  
-**Default:** *format-defined*
+**Default:** *format-defined*  
 **Description:** The color of items in the inventory for `vanilla` and `grid` formats, and the sole color for `fixed` format. The color is defined using string hexadecimal (e.g. `1a2b3c`). The default for the `vanilla` format is the color of the pixel at position (127, 127). The default for the `grid` format is the color in the first column at altitude `y=63`. The default for the `fixed` format is `"ffffff"` (white).
 
 ### Grid Colormap Options
 When using the `grid` format, these additional options are available.
 
-**Option:** `layout`
-**Default:** *location-specific*
+**Option:** `layout`  
+**Default:** *location-specific*  
 **Description:** Determines the default assignment of biomes to columns of the grid. See the dedicated page for details on each value.
 
 **Option:** `grid`  
